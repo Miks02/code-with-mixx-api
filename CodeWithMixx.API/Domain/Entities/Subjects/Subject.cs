@@ -1,4 +1,5 @@
 using CodeWithMixx.API.Common.Results;
+using CodeWithMixx.API.Domain.Entities.Assignments;
 using CodeWithMixx.API.Domain.Entities.Classes;
 using CodeWithMixx.API.Domain.Entities.Projects;
 
@@ -16,9 +17,11 @@ public class Subject : IAuditable, ISoftDeletable
     public DateTime? DeletedAt { get; private set; }
     private readonly List<Class> _classes = [];
     private readonly List<Project> _projects = [];
+    private readonly List<Assignment> _assignments = [];
 
     public IReadOnlyCollection<Class> Classes => _classes.AsReadOnly();
     public IReadOnlyCollection<Project> Projects => _projects.AsReadOnly();
+    public IReadOnlyCollection<Assignment> Assignments => _assignments.AsReadOnly();
     
     private Subject() {}
     

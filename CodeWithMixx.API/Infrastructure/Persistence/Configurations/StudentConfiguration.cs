@@ -21,5 +21,8 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>
 
         builder.Navigation(x => x.Reservations)
             .UsePropertyAccessMode(PropertyAccessMode.Field);
+
+        builder.Navigation(x => x.Assignments)
+            .UsePropertyAccessMode(PropertyAccessMode.Field);
     }
 }

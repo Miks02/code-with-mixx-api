@@ -1,4 +1,5 @@
 using CodeWithMixx.API.Common.Results;
+using CodeWithMixx.API.Domain.Entities.Assignments;
 using CodeWithMixx.API.Domain.Entities.Reservations;
 using CodeWithMixx.API.Domain.Entities.Users;
 
@@ -16,6 +17,9 @@ public class Student : ISoftDeletable
 
     private readonly List<Reservation> _reservations = [];
     public IReadOnlyCollection<Reservation> Reservations => _reservations.AsReadOnly();
+
+    private readonly List<Assignment> _assignments = [];
+    public IReadOnlyCollection<Assignment> Assignments => _assignments.AsReadOnly();
 
     private Student() {}
 
