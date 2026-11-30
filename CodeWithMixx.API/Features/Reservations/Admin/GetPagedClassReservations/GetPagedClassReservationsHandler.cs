@@ -74,6 +74,7 @@ public class GetPagedClassReservationsHandler(AppDbContext context, IUserClock u
             DiscountRate = r.DiscountRate,
             Bonus = r.Bonus,
             Description = r.Description,
+            ReservedAt = r.ReservedAt,
             CreatedAt = r.CreatedAt,
             DeletedAt = r.DeletedAt,
             IsHardDeletable = !r.RequiresHistoryRetention(userClock.Today),

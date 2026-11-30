@@ -13,6 +13,7 @@ public record GetPagedClassReservationsForStudentResponse
     public decimal DiscountRate { get; init; }
     public decimal Bonus { get; init; }
     public string? Description { get; init; }
+    public DateOnly ReservedAt { get; init; }
     public DateTime CreatedAt { get; init; }
     public DateTime StartsAt { get; init; }
     public DateTime EndsAt { get; init; }

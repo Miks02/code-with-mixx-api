@@ -62,6 +62,7 @@ public class GetPagedClassReservationsForStudentHandler(AppDbContext context, IU
             DiscountRate = r.DiscountRate,
             Bonus = r.Bonus,
             Description = r.Description,
+            ReservedAt = r.ReservedAt,
             CreatedAt = r.CreatedAt,
             StartsAt = r.Classes.Min(c => c.StartsAt),
             EndsAt = r.Classes.Max(c => c.EndsAt),

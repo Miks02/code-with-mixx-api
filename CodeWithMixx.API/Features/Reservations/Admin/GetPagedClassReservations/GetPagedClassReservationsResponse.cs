@@ -16,6 +16,7 @@ public record GetPagedClassReservationsResponse
     public decimal Bonus { get; init; }
     public string? Description { get; init; }
     public bool IsHardDeletable { get; init; }
+    public DateOnly ReservedAt { get; init; }
     public DateTime CreatedAt { get; init; }
     public DateTime? DeletedAt { get; init; }
     public DateTime StartsAt { get; init; }
