@@ -6,9 +6,10 @@ namespace CodeWithMixx.API.Domain.Entities.SubmissionFiles;
 public class SubmissionFile : IFile
 {
     public int Id { get; private set; }
+    public string StorageKey { get; private set; } = null!;
     public string OriginalFileName { get; private set; } = null!;
     public string ContentType { get; private set; } = null!;
-    public double SizeBytes { get; private set; }
+    public long SizeBytes { get; private set; }
     public SubmissionGrade? Grade { get; private set; }
     public string? Comment { get; private set; }
 
