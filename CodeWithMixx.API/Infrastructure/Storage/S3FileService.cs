@@ -4,7 +4,7 @@ using CodeWithMixx.API.Common.Interfaces;
 using Microsoft.Extensions.Options;
 using Microsoft.Net.Http.Headers;
 
-namespace CodeWithMixx.API.Infrastructure.Files;
+namespace CodeWithMixx.API.Infrastructure.Storage;
 
 public class S3FileService(IAmazonS3 s3, IOptions<StorageOptions> options, TimeProvider timeProvider) : IFileService
 {

@@ -1,4 +1,4 @@
-namespace CodeWithMixx.API.Infrastructure.Files;
+namespace CodeWithMixx.API.Infrastructure.Storage;
 
 public class StorageOptions
 {
