@@ -3,7 +3,7 @@ using Amazon.S3;
 using CodeWithMixx.API.Common.Interfaces;
 using Microsoft.Extensions.Options;
 
-namespace CodeWithMixx.API.Infrastructure.Files;
+namespace CodeWithMixx.API.Infrastructure.Storage;
 
 public static class FileStorageRegistration
 {
