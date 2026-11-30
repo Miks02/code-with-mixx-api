@@ -72,6 +72,7 @@ public class GetClassReservationsSummaryHandler(AppDbContext context, IUserClock
             PaymentStatus = r.PaymentStatus,
             TotalPrice = r.TotalPrice,
             PaidAmount = r.PaidAmount,
+            ReservedAt = r.ReservedAt,
             CreatedAt = r.CreatedAt,
             DeletedAt = r.DeletedAt,
             DiscountRate = r.DiscountRate,
