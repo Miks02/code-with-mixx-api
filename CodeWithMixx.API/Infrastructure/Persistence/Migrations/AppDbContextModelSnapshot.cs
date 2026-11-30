@@ -33,6 +33,100 @@ namespace CodeWithMixx.API.Infrastructure.Migrations
                     b.ToTable("Admins");
                 });
 
+            modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.AssignmentFiles.AssignmentFile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AssignmentId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("OriginalFileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<double>("SizeBytes")
+                        .HasColumnType("double precision");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UploadedByUserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssignmentId");
+
+                    b.HasIndex("UploadedByUserId");
+
+                    b.ToTable("AssignmentFiles");
+                });
+
+            modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.Assignments.Assignment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AdminId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<DateTime>("DueDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("StudentId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdminId");
+
+                    b.HasIndex("DueDate");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("SubjectId");
+
+                    b.ToTable("Assignments");
+                });
+
             modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.Classes.Class", b =>
                 {
                     b.Property<int>("Id")
@@ -530,6 +624,59 @@ namespace CodeWithMixx.API.Infrastructure.Migrations
                     b.ToTable("Subjects");
                 });
 
+            modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.SubmissionFiles.SubmissionFile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AssignmentId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("Grade")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("OriginalFileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<double>("SizeBytes")
+                        .HasColumnType("double precision");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UploadedByUserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssignmentId");
+
+                    b.HasIndex("UploadedByUserId");
+
+                    b.ToTable("SubmissionFiles", t =>
+                        {
+                            t.HasCheckConstraint("CK_SubmissionFiles_Grade_Range", "\"Grade\" BETWEEN 1 AND 5");
+                        });
+                });
+
             modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.Users.User", b =>
                 {
                     b.Property<string>("Id")
@@ -767,6 +914,52 @@ namespace CodeWithMixx.API.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.AssignmentFiles.AssignmentFile", b =>
+                {
+                    b.HasOne("CodeWithMixx.API.Domain.Entities.Assignments.Assignment", "Assignment")
+                        .WithMany("AssignmentFiles")
+                        .HasForeignKey("AssignmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeWithMixx.API.Domain.Entities.Users.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UploadedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Assignment");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.Assignments.Assignment", b =>
+                {
+                    b.HasOne("CodeWithMixx.API.Domain.Entities.Admins.Admin", "Admin")
+                        .WithMany("Assignments")
+                        .HasForeignKey("AdminId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CodeWithMixx.API.Domain.Entities.Students.Student", "Student")
+                        .WithMany("Assignments")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CodeWithMixx.API.Domain.Entities.Subjects.Subject", "Subject")
+                        .WithMany("Assignments")
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Admin");
+
+                    b.Navigation("Student");
+
+                    b.Navigation("Subject");
+                });
+
             modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.Classes.Class", b =>
                 {
                     b.HasOne("CodeWithMixx.API.Domain.Entities.Reservations.Reservation", "Reservation")
@@ -876,6 +1069,25 @@ namespace CodeWithMixx.API.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.SubmissionFiles.SubmissionFile", b =>
+                {
+                    b.HasOne("CodeWithMixx.API.Domain.Entities.Assignments.Assignment", "Assignment")
+                        .WithMany("SubmissionFiles")
+                        .HasForeignKey("AssignmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeWithMixx.API.Domain.Entities.Users.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UploadedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Assignment");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -929,9 +1141,18 @@ namespace CodeWithMixx.API.Infrastructure.Migrations
 
             modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.Admins.Admin", b =>
                 {
+                    b.Navigation("Assignments");
+
                     b.Navigation("Inquiries");
 
                     b.Navigation("Reservations");
+                });
+
+            modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.Assignments.Assignment", b =>
+                {
+                    b.Navigation("AssignmentFiles");
+
+                    b.Navigation("SubmissionFiles");
                 });
 
             modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.Projects.Project", b =>
@@ -950,11 +1171,15 @@ namespace CodeWithMixx.API.Infrastructure.Migrations
 
             modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.Students.Student", b =>
                 {
+                    b.Navigation("Assignments");
+
                     b.Navigation("Reservations");
                 });
 
             modelBuilder.Entity("CodeWithMixx.API.Domain.Entities.Subjects.Subject", b =>
                 {
+                    b.Navigation("Assignments");
+
                     b.Navigation("Classes");
 
                     b.Navigation("Projects");

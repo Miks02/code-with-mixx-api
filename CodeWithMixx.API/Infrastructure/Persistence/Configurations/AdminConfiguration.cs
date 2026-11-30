@@ -20,5 +20,8 @@ public class AdminConfiguration : IEntityTypeConfiguration<Admin>
 
         builder.Navigation(x => x.Reservations)
             .UsePropertyAccessMode(PropertyAccessMode.Field);
+
+        builder.Navigation(x => x.Assignments)
+            .UsePropertyAccessMode(PropertyAccessMode.Field);
     }
 }

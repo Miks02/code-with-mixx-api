@@ -1,6 +1,8 @@
 using System.Reflection;
 using CodeWithMixx.API.Domain;
 using CodeWithMixx.API.Domain.Entities.Admins;
+using CodeWithMixx.API.Domain.Entities.AssignmentFiles;
+using CodeWithMixx.API.Domain.Entities.Assignments;
 using CodeWithMixx.API.Domain.Entities.Classes;
 using CodeWithMixx.API.Domain.Entities.Inquiries;
 using CodeWithMixx.API.Domain.Entities.PaymentTransactions;
@@ -9,6 +11,7 @@ using CodeWithMixx.API.Domain.Entities.RefreshTokens;
 using CodeWithMixx.API.Domain.Entities.Reservations;
 using CodeWithMixx.API.Domain.Entities.Students;
 using CodeWithMixx.API.Domain.Entities.Subjects;
+using CodeWithMixx.API.Domain.Entities.SubmissionFiles;
 using CodeWithMixx.API.Domain.Entities.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -27,6 +30,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
     public DbSet<Project> Projects { get; set; }
     public DbSet<PaymentTransaction> PaymentTransactions { get; set; }
     public DbSet<Inquiry> Inquiries { get; set; }
+    public DbSet<Assignment> Assignments { get; set; }
+    public DbSet<AssignmentFile> AssignmentFiles { get; set; }
+    public DbSet<SubmissionFile> SubmissionFiles { get; set; }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

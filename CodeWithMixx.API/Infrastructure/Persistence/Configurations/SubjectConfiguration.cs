@@ -26,5 +26,8 @@ public class SubjectConfiguration : IEntityTypeConfiguration<Subject>
 
         builder.Navigation(x => x.Projects)
             .UsePropertyAccessMode(PropertyAccessMode.Field);
+
+        builder.Navigation(x => x.Assignments)
+            .UsePropertyAccessMode(PropertyAccessMode.Field);
     }
 }
