@@ -6,6 +6,7 @@ using CodeWithMixx.API.Infrastructure.Decorators;
 using CodeWithMixx.API.Infrastructure.Discord;
 using CodeWithMixx.API.Infrastructure.Emails;
 using CodeWithMixx.API.Infrastructure.Exceptions.Handlers;
+using CodeWithMixx.API.Infrastructure.Files;
 using CodeWithMixx.API.Infrastructure.Persistence;
 using CodeWithMixx.API.Infrastructure.RateLimiting;
 using CodeWithMixx.API.Infrastructure.Security;
@@ -34,6 +35,7 @@ public static class DependencyInjection
         services.AddSecurity(configuration);
         services.AddEmailServices(configuration);
         services.AddDiscord();
+        services.AddFileStorage(configuration);
         services.AddValidatorsFromAssembly(typeof(Program).Assembly);
         services.AddExceptionHandler<UnauthorizedAccessExceptionHandler>();
         services.AddExceptionHandler<TokensRevokedExceptionHandler>();
