@@ -4,13 +4,13 @@ namespace CodeWithMixx.API.Domain.Entities.Assignments;
 
 public record AssignmentCreateData
 {
-    public string Title { get; private set; } = null!;
-    public string Description { get; private set; } = null!; 
-    public DateTime DueDate { get; private set; }
-    public string AdminId { get; private set; } = null!;
-    public string StudentId { get; private set; } = null!;
-    public int SubjectId { get; private set; }
-    public bool AllowSubmissions { get; private set; }
+    public string Title { get; init; } = null!;
+    public string Description { get; init; } = null!; 
+    public DateTime DueDate { get; init; }
+    public string AdminId { get; init; } = null!;
+    public string StudentId { get; init; } = null!;
+    public int SubjectId { get; init; }
+    public bool AllowSubmissions { get; init; }
     
-    public IReadOnlyList<AssignmentFileCreateData> Files { get; private set; } = null!;
+    public IReadOnlyList<AssignmentFileCreateData> Files { get; init; } = null!;
 }

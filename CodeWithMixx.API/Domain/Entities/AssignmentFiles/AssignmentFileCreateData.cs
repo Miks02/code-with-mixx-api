@@ -1,11 +1,11 @@
 namespace CodeWithMixx.API.Domain.Entities.AssignmentFiles;
 
-public class AssignmentFileCreateData
+public record AssignmentFileCreateData
 {
-    public string StorageKey { get; private set; } = null!;
-    public string OriginalFileName { get; private set; } = null!;
-    public string ContentType { get; private set; } = null!;
-    public long SizeBytes { get; private set; }
+    public string StorageKey { get; init; } = null!;
+    public string OriginalFileName { get; init; } = null!;
+    public string ContentType { get; init; } = null!;
+    public long SizeBytes { get; init; }
     
-    public string UploadedByUserId { get; private set; } = null!;
+    public string UploadedByUserId { get; init; } = null!;
 }
