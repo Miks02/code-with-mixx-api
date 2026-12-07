@@ -41,6 +41,7 @@ public static class DependencyInjection
         services.AddExceptionHandler<TokensRevokedExceptionHandler>();
         services.AddExceptionHandler<RefreshTokenReuseExceptionHandler>();
         services.AddExceptionHandler<SecurityDbUpdateExceptionHandler>();
+        services.AddExceptionHandler<AmazonS3ExceptionHandler>();
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddHostedService<CleanExpiredTokensJob>();
         services.AddHostedService<MarkOverdueReservationsJob>();
