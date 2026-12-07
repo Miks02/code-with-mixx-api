@@ -66,17 +66,27 @@ public class Assignment : IAuditable
             .Select(x => x.StorageKey)
             .ToHashSet();
         
+        var addedFiles = new List<AssignmentFile>();
+        
         foreach (var file in files)
         {
             var fileResult = AssignmentFile.Create(file);
             if (!fileResult.IsSuccess)
+            {
+                addedFiles.Clear();
                 return Result<IReadOnlyList<AssignmentFile>>.Failure(fileResult.Errors[0]);
+            }
 
             if (!storageKeys.Add(file.StorageKey))
+            {
+                addedFiles.Clear();
                 return Result<IReadOnlyList<AssignmentFile>>.Failure(AssignmentError.DuplicateFileStorageKey(file.StorageKey));
+            }
             
-            _assignmentFiles.Add(fileResult.Payload!);
+            addedFiles.Add(fileResult.Payload!);
         }
+        
+        _assignmentFiles.AddRange(addedFiles);
 
         return Result<IReadOnlyList<AssignmentFile>>.Success(_assignmentFiles);
     }
@@ -118,12 +128,14 @@ public class Assignment : IAuditable
         if (files.Count == 0)
             return Result.Success();
         
-        if(files.Count > AssignmentConstants.MaxFilesCount)
+        if(files.Count + _assignmentFiles.Count > AssignmentConstants.MaxFilesCount)
             return Result.Failure(AssignmentError.TooManyFiles());
 
         var fileNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         
-        if(files.Any(x => !fileNames.Add(x.OriginalFileName)))
+        var existingNames = _assignmentFiles.Select(x => x.OriginalFileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        
+        if(files.Any(x => !fileNames.Add(x.OriginalFileName) || existingNames.Contains(x.OriginalFileName)))
             return Result.Failure(AssignmentError.DuplicatedFileName());
 
         return Result.Success();
