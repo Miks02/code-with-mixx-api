@@ -21,6 +21,10 @@ public class CreateAssignmentEndpoint : IEndpoint
             .RequireAuthorization("AdminOnly")
             .Produces<CreateAssignmentResponse>()
             .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status404NotFound)
             .Produces(StatusCodes.Status401Unauthorized);
+        
+        // I explicitly disabled AntiForgery because CSRF is practically impossible due to the setup of auth cookies.
+        // Cookies are set with SameSite.Lax which practically means that CSRF is impossible in this app.
     }
 }
