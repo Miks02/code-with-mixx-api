@@ -11,6 +11,4 @@ public record AssignmentCreateData
     public string StudentId { get; init; } = null!;
     public int SubjectId { get; init; }
     public bool AllowSubmissions { get; init; }
-    
-    public IReadOnlyList<AssignmentFileCreateData> Files { get; init; } = null!;
 }
