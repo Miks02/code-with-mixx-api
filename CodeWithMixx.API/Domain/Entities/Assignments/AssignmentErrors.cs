@@ -36,4 +36,7 @@ public static class AssignmentError
 
     public static Error DuplicateFileStorageKey(string storageKey)
         => new("Assignment.DuplicateFileStorageKey", $"File with storage key '{storageKey}' is provided more than once", ErrorType.Validation);
+    
+    public static Error DuplicatedFileName()
+        => new("Assignment.DuplicateFileName", "Multiple files with the same name are not allowed", ErrorType.Validation);
 }

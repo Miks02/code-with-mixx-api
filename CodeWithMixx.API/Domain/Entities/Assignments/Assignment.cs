@@ -35,9 +35,9 @@ public class Assignment : IAuditable
     
     private Assignment() {}
 
-    public static Result<Assignment> Create(AssignmentCreateData data, DateOnly today)
+    public static Result<Assignment> Create(AssignmentCreateData data, DateTime utcNow)
     {
-        var validationResult = ValidateCreate(data, today);
+        var validationResult = ValidateCreate(data, utcNow);
         if (!validationResult.IsSuccess)
             return Result<Assignment>.Failure(validationResult.Errors[0]);
         
@@ -52,34 +52,36 @@ public class Assignment : IAuditable
             StudentId = data.StudentId,
         };
 
-        var addAssignmentFilesResult = newAssignment.AddAssignmentFiles(data.Files);
-        
-        if(!addAssignmentFilesResult.IsSuccess)
-            return Result<Assignment>.Failure(addAssignmentFilesResult.Errors[0]);
-
-        return Result<Assignment>.Success(new Assignment());
+        return Result<Assignment>.Success(newAssignment);
     }
 
-    private Result AddAssignmentFiles(IReadOnlyList<AssignmentFileCreateData> files)
+    public Result<IReadOnlyList<AssignmentFile>> AddAssignmentFiles(IReadOnlyList<AssignmentFileCreateData> files)
     {
-        var storageKeys = new HashSet<string>();
+        var validationResult = ValidateFiles(files);
+        
+        if(!validationResult.IsSuccess)
+            return Result<IReadOnlyList<AssignmentFile>>.Failure(validationResult.Errors[0]);
+        
+        var storageKeys = _assignmentFiles
+            .Select(x => x.StorageKey)
+            .ToHashSet();
         
         foreach (var file in files)
         {
             var fileResult = AssignmentFile.Create(file);
             if (!fileResult.IsSuccess)
-                return fileResult;
+                return Result<IReadOnlyList<AssignmentFile>>.Failure(fileResult.Errors[0]);
 
             if (!storageKeys.Add(file.StorageKey))
-                return Result.Failure(AssignmentError.DuplicateFileStorageKey(file.StorageKey));
+                return Result<IReadOnlyList<AssignmentFile>>.Failure(AssignmentError.DuplicateFileStorageKey(file.StorageKey));
             
             _assignmentFiles.Add(fileResult.Payload!);
         }
 
-        return Result.Success();
+        return Result<IReadOnlyList<AssignmentFile>>.Success(_assignmentFiles);
     }
 
-    private static Result ValidateCreate(AssignmentCreateData data, DateOnly today)
+    private static Result ValidateCreate(AssignmentCreateData data, DateTime utcNow)
     {
         if (string.IsNullOrWhiteSpace(data.Title))
             return Result.Failure(AssignmentError.TitleRequired());
@@ -96,7 +98,7 @@ public class Assignment : IAuditable
         if (data.DueDate == default)
             return Result.Failure(AssignmentError.DueDateRequired());
 
-        if (DateOnly.FromDateTime(data.DueDate) < today)
+        if (data.DueDate.ToUniversalTime() <= utcNow.ToUniversalTime())
             return Result.Failure(AssignmentError.DueDateInPast());
 
         if (string.IsNullOrWhiteSpace(data.AdminId))
@@ -107,12 +109,23 @@ public class Assignment : IAuditable
 
         if (data.SubjectId <= 0)
             return Result.Failure(AssignmentError.InvalidSubject(data.SubjectId));
-
-        var files = data.Files;
-
-        if (files.Count > AssignmentConstants.MaxFilesCount)
-            return Result.Failure(AssignmentError.TooManyFiles());
         
+        return Result.Success();
+    }
+
+    private Result ValidateFiles(IReadOnlyList<AssignmentFileCreateData> files)
+    {
+        if (files.Count == 0)
+            return Result.Success();
+        
+        if(files.Count > AssignmentConstants.MaxFilesCount)
+            return Result.Failure(AssignmentError.TooManyFiles());
+
+        var fileNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        
+        if(files.Any(x => !fileNames.Add(x.OriginalFileName)))
+            return Result.Failure(AssignmentError.DuplicatedFileName());
+
         return Result.Success();
     }
 
